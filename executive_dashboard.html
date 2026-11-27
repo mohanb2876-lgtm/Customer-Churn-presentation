@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Churn Executive Dashboard</title>
+<style>
+:root{--navy:#14213d;--blue:#3157a4;--teal:#2a9d8f;--orange:#f4a261;--bg:#f4f6fa;--ink:#1d2738}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:var(--navy);color:white;padding:28px max(5vw,20px)}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;color:#dbe4f2}
+main{max-width:1100px;margin:24px auto;padding:0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card,.panel{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 14px #14213d12}
+.kpi{font-size:28px;font-weight:700;color:var(--blue);margin:8px 0}.muted{color:#667085;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+h2{font-size:19px;margin:0 0 14px}.barrow{display:grid;grid-template-columns:120px 1fr 55px;gap:8px;align-items:center;margin:12px 0;font-size:13px}
+.track{height:13px;background:#e9edf4;border-radius:9px;overflow:hidden}.fill{height:100%;background:var(--teal)}
+.insight{padding:13px 0;border-top:1px solid #edf0f4}.insight:first-of-type{border-top:0}
+.callout{background:#eef4ff;border-left:4px solid var(--blue);padding:14px;border-radius:8px;margin-top:16px}
+footer{max-width:1100px;margin:12px auto 30px;padding:0 18px;color:#667085;font-size:12px}
+</style></head><body>
+<header><h1>Customer Churn — Executive Dashboard</h1><p>Decision focus: where should the retention team intervene first?</p></header>
+<main>
+<div class="cards">
+<div class="card"><div class="muted">Customers in sample</div><div class="kpi">15</div><div class="muted">Synthetic records</div></div>
+<div class="card"><div class="muted">Observed churn</div><div class="kpi">7 / 15</div><div class="muted">46.7% churn rate</div></div>
+<div class="card"><div class="muted">Retained</div><div class="kpi">8 / 15</div><div class="muted">53.3% retained</div></div>
+<div class="card"><div class="muted">Churned monthly charges</div><div class="kpi">₹409.93</div><div class="muted">Sample monthly billing value</div></div>
+</div>
+<div class="grid">
+<section class="panel"><h2>Churn by contract</h2>
+<div class="barrow"><span>Month-to-month</span><div class="track"><div class="fill" style="width:100%"></div></div><b>7/7 · 100%</b></div>
+<div class="barrow"><span>One year</span><div class="track"><div class="fill" style="width:0%"></div></div><b>0/4 · 0%</b></div>
+<div class="barrow"><span>Two year</span><div class="track"><div class="fill" style="width:0%"></div></div><b>0/4 · 0%</b></div>
+<p class="muted">Descriptive rates from this 15-customer sample only.</p></section>
+<section class="panel"><h2>Support tickets and churn</h2>
+<div class="barrow"><span>4+ tickets</span><div class="track"><div class="fill" style="width:100%"></div></div><b>5/5 · 100%</b></div>
+<div class="barrow"><span>Under 4</span><div class="track"><div class="fill" style="width:20%"></div></div><b>2/10 · 20%</b></div>
+<p class="muted">Ticket count covers the supplied dataset; no causal claim is made.</p></section>
+<section class="panel"><h2>Tenure and churn</h2>
+<div class="barrow"><span>0–6 months</span><div class="track"><div class="fill" style="width:100%"></div></div><b>4/4 · 100%</b></div>
+<div class="barrow"><span>Over 6 months</span><div class="track"><div class="fill" style="width:27.3%"></div></div><b>3/11 · 27.3%</b></div>
+<p class="muted">Newer customers appear especially vulnerable in this sample.</p></section>
+<section class="panel"><h2>Illustrative monthly recovery scenario</h2>
+<div class="kpi">₹40.99–₹102.48</div>
+<p>Equivalent to retaining 10%–25% of the ₹409.93 monthly charges associated with the seven churned records.</p>
+<p class="muted">Scenario only — not a forecast or proven saving. Assumes retained billing value and excludes costs, timing, and margin.</p></section>
+</div>
+<section class="panel" style="margin-top:16px"><h2>Five decision-relevant insights</h2>
+<div class="insight"><b>1. Churn is high in the sample:</b> 7 of 15 customers (46.7%) are marked churned.</div>
+<div class="insight"><b>2. Contract pattern:</b> all 7 month-to-month customers churned; none of 8 annual/two-year customers churned.</div>
+<div class="insight"><b>3. Support burden:</b> 5 of 5 customers with 4+ tickets churned, compared with 2 of 10 below 4 tickets.</div>
+<div class="insight"><b>4. Early tenure:</b> all 4 customers with 6 months or less tenure churned; 3 of 11 longer-tenure customers churned.</div>
+<div class="insight"><b>5. Revenue exposure:</b> churned records represent ₹409.93 in monthly charges; a 10%–25% retention scenario equals ₹40.99–₹102.48/month.</div>
+<div class="callout"><b>Recommended action:</b> start with a human-led service-recovery contact for customers combining month-to-month contracts and repeated support tickets. Run a measured pilot before scaling.</div>
+</section>
+</main>
+<footer>Source: EdVyro synthetic customer churn sample (15 rows). Descriptive analysis only. Small sample; no reporting period or representative population is specified. No causal or predictive claims.</footer>
+</body></html>
